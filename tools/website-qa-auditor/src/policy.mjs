@@ -92,8 +92,8 @@ export function assertMutationAllowed(config, env = process.env) {
 }
 
 export function assertStepAllowed(step, config, env = process.env) {
-  if (['click', 'fill', 'select'].includes(step.action)) assertMutationAllowed(config, env);
-  const actionLabel = `${step.name ?? ''} ${step.selector ?? ''} ${step.role ?? ''}`;
+  if (['click', 'fill', 'select', 'reload'].includes(step.action)) assertMutationAllowed(config, env);
+  const actionLabel = `${step.name ?? ''} ${step.selector ?? ''} ${step.role ?? ''} ${step.testId ?? ''} ${step.label ?? ''}`;
   if (step.action === 'click' && HIGH_RISK_ACTION.test(actionLabel) && env.QA_ALLOW_HIGH_RISK !== '1') {
     throw new Error('Potentially state-changing action requires QA_ALLOW_HIGH_RISK=1 on approved staging/local environment.');
   }

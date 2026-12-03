@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.13.0] - 2026-12-04
+- Added three engineering-assurance skills (108 to 111) and optional source syntax dependency, normalized schema/API contract and business invariant comparison tools. Preserved all prior skill entrypoints.
+- Extended the existing browser QA runner with declared route/workflow coverage, exact value assertions, safe reload, scenario IDs and explicit missing-role handling.
+- Restored lifecycle-checker CI tests, ordered all required checks before release ZIP creation, and added assurance tests and local browser persistence smoke.
+- Added a phased implementation plan; live provider adapters, project-specific artifact testing, held-out AI evaluation and production verification remain separate gates. No live project changes or deployment.
+
 ## [0.12.0] - 2026-11-20
 - Reviewed the SecurityForge v0.12.0 update overlay against current DevFlowForge v0.11.1, preserving the 87 existing skills and all related lifecycle-debugging changes.
 - Added only the 21 missing SecurityForge skill directories (87 -> 108 skills); **no existing SKILL.md was replaced**.

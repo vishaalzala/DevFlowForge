@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalRoute, isSafeNavigation, originFrom, safeText, validateConfig } from './policy.mjs';
 import { markdownReport, summarise } from './report.mjs';
 import { runWorkflows } from './workflows.mjs';
+import { workflowCoverage } from './coverage.mjs';
 
 function argValue(flag) { const at = process.argv.indexOf(flag); return at >= 0 ? process.argv[at + 1] : null; }
 function ensureAbsoluteFile(f, configDir) { return path.resolve(configDir, f); }
@@ -135,13 +136,15 @@ async function main() {
       report.workflows = await runWorkflows(browser, config, workflows, process.env, outDir);
     }
   } finally { await browser.close(); }
+  if (config.coverage !== undefined) report.coverage = workflowCoverage(config.coverage, report, config);
   await fs.mkdir(outDir, { recursive: true });
   await fs.writeFile(path.join(outDir, 'report.json'), JSON.stringify({ ...report, summary: summarise(report) }, null, 2));
   await fs.writeFile(path.join(outDir, 'report.md'), markdownReport(report));
   const summary = summarise(report);
   console.log(`Website QA Auditor: ${summary.visitedPages} pages; ${summary.controlsInventoried} controls; ${summary.issues} issues; ${summary.workflows.failed} failing workflows`);
   console.log(`Saved: ${path.join(outDir, 'report.md')} and report.json`);
-  if (summary.workflows.failed || summary.bySeverity.critical || summary.bySeverity.high) process.exitCode = 1;
+  if (summary.workflows.failed || summary.bySeverity.critical || summary.bySeverity.high || report.coverage?.status === 'fail') process.exitCode = 1;
+  else if (summary.workflows.notRun || report.coverage?.status === 'not_verified') process.exitCode = 2;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

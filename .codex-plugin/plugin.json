@@ -1,8 +1,8 @@
 {
   "interface": {
     "displayName": "DevFlowForge",
-    "shortDescription": "108 dev and security skills",
-    "longDescription": "108 engineering and design skills with lifecycle debugging, architecture impact mapping, and new SecurityForge defensive cybersecurity reviews for identity, APIs, secrets, supply chain, AI/MCP, privacy and release gates. Scanning and fixes require authorized tools; no automatic production deployment.",
+    "shortDescription": "111 dev and security skills",
+    "longDescription": "111 engineering and design skills, preserving SecurityForge and lifecycle debugging, with source dependency discovery, explicit schema/API contract and business-rule comparisons, and declared browser workflow coverage. Optional tools require authorized evidence; no automatic production deployment.",
     "developerName": "Vishaal Zala",
     "category": "Productivity",
     "capabilities": [],
@@ -13,8 +13,8 @@
     ]
   },
   "name": "devflowforge",
-  "version": "0.12.0",
-  "description": "108 engineering and design skills, including 21 SecurityForge defensive cybersecurity skills and evidence-driven release checks.",
+  "version": "0.13.0",
+  "description": "111 engineering and design skills with SecurityForge, source dependency discovery, schema/API contracts, business invariants and workflow assurance.",
   "author": {
     "name": "Vishaal Zala"
   },
@@ -45,7 +45,11 @@
     "secure-development",
     "asvs",
     "owasp",
-    "security-triage"
+    "security-triage",
+    "engineering-assurance",
+    "schema-contracts",
+    "dependency-graph",
+    "business-invariants"
   ],
   "repository": "https://github.com/vishaalzala/devflowforge",
   "license": "MIT",

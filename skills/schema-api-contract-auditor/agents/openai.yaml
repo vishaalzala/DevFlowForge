@@ -1,0 +1,3 @@
+interface:
+  display_name: "Schema & API Contract Auditor"
+  short_description: "Compare schema, migrations and API contracts"

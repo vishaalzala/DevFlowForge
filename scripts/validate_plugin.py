@@ -9,7 +9,7 @@ assert re.fullmatch(r'\d+\.\d+\.\d+',m['version'])
 assert re.fullmatch(r'[a-z0-9](?:[a-z0-9.-]{0,62}[a-z0-9])?',m['name'])
 assert len(m['extensions']['com.openai']['interface']['shortDescription'])<=30
 skills=list((p/'skills').glob('*/SKILL.md'))
-assert len(skills)==108, len(skills)
+assert len(skills)==111, len(skills)
 for f in skills:
     t=f.read_text(encoding='utf-8')
     assert t.startswith('---\n'), f
@@ -35,7 +35,7 @@ assert len({f.parent.name for f in skills})==len(skills), 'Duplicate skill folde
 for f in skills:
     body=f.read_text(encoding='utf-8')
     assert len(body.split())>=77, f'Skill too short: {f}'
-assert len(re.findall(r'\| \[`[^`]+`\]\(skills/',(p/'SKILLS.md').read_text(encoding='utf-8')))==108, 'Skill catalog incomplete'
+assert len(re.findall(r'\| \[`[^`]+`\]\(skills/',(p/'SKILLS.md').read_text(encoding='utf-8')))==111, 'Skill catalog incomplete'
 for f in p.rglob('*.md'):
     txt=f.read_text(encoding='utf-8')
     assert not re.search(r'(?i)everything[- ]claude[- ]code|\bECC-inspired\b|workshophq|open-search\s+project',txt), f'Stale project or branding reference: {f}'
@@ -101,7 +101,6 @@ for rel in ('references/securityforge-coverage-matrix.md', 'references/securityf
     assert (p/rel).is_file(), rel
 assert 'security-audit-orchestrator' in (p/'references/skill-routing.md').read_text(encoding='utf-8')
 
-print(f'Validated {len(skills)} skills and plugin v{m["version"]}')
 
 # Lifecycle debug evidence gate (v0.11.1)
 assert (p/'skills/workflow-data-lifecycle-debugging/SKILL.md').is_file()
@@ -111,3 +110,22 @@ for name in ('cto-orchestration','root-cause-debugging','architecture-connection
 assert 'workflow-data-lifecycle-debugging' in (p/'references/skill-routing.md').read_text(encoding='utf8')
 for rel in ('package.json','src/core.mjs','src/cli.mjs','tests/check.test.mjs','examples/check-only.json','README.md'):
     assert (p/'tools/workflow-lifecycle-checker'/rel).is_file(), rel
+
+# Engineering assurance (v0.13.0): preserve prior skills and validate complete catalog.
+new_assurance_skills = ["repository-dependency-intelligence","schema-api-contract-auditor","business-rule-verification"]
+for slug in new_assurance_skills:
+    assert (p/'skills'/slug/'SKILL.md').is_file(), slug
+    assert (p/'skills'/slug/'agents/openai.yaml').is_file(), slug
+    assert slug in (p/'references/skill-routing.md').read_text(encoding='utf-8'), slug
+catalog_paths = re.findall(r'\]\((skills/[^/]+/SKILL\.md)\)', (p/'SKILLS.md').read_text(encoding='utf-8'))
+assert len(catalog_paths) == len(set(catalog_paths)) == len(skills), 'Duplicate or missing catalog paths'
+assert set(catalog_paths) == {f.relative_to(p).as_posix() for f in skills}, 'Catalog does not match skill files'
+for rel in ('references/engineering-assurance-roadmap.md', 'tools/engineering-assurance/package.json', 'tools/engineering-assurance/src/architecture.mjs', 'tools/engineering-assurance/src/contracts.mjs', 'tools/engineering-assurance/src/business.mjs', 'tools/engineering-assurance/src/cli.mjs', 'tools/engineering-assurance/tests/assurance.test.mjs', 'tools/website-qa-auditor/src/coverage.mjs', 'tools/website-qa-auditor/tests/coverage.test.mjs', 'tools/website-qa-auditor/tests/workflow-persistence-smoke.mjs'):
+    assert (p/rel).is_file(), rel
+assert isinstance(legacy['interface']['capabilities'], list)
+assert all(isinstance(c,str) for c in legacy['interface']['capabilities'])
+assert legacy['interface']['defaultPrompt'] == m['extensions']['com.openai']['interface']['defaultPrompt']
+workflow = (p/'.github/workflows/validate.yml').read_text(encoding='utf-8')
+for gate in ('npm --prefix tools/workflow-lifecycle-checker test', 'npm --prefix tools/engineering-assurance test', 'tools/securityforge/tests', 'workflow-persistence-smoke.mjs'):
+    assert gate in workflow and workflow.index(gate) < workflow.index('python scripts/package_plugin.py'), gate
+print(f'Validated {len(skills)} skills and plugin v{m["version"]}')

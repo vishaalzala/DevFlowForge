@@ -14,10 +14,24 @@ export async function runWorkflows(browser, config, workflows, env = process.env
   if (!Array.isArray(workflows.scenarios)) throw new Error('Workflow file needs a scenarios array.');
   // Explicit scenarios can click or type, so only run on an approved local/staging origin.
   assertMutationAllowed(config, env);
+  if (workflows.scenarios.length > 60) throw new Error('At most 60 explicitly configured scenarios; split larger suites.');
+  const ids = new Set();
+  for (const scenario of workflows.scenarios) {
+    if (!scenario || typeof scenario !== 'object') throw new Error('Invalid scenario');
+    if (scenario.id !== undefined) {
+      if (typeof scenario.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(scenario.id) || ids.has(scenario.id)) throw new Error('Scenario IDs must be unique lowercase slugs');
+      ids.add(scenario.id);
+    }
+  }
   const results = [];
-  for (const scenario of workflows.scenarios.slice(0, 60)) {
-    const options = { viewport: scenario.viewport || { width: 1366, height: 768 } };
-    if (scenario.storageStateEnv && env[scenario.storageStateEnv]) options.storageState = env[scenario.storageStateEnv];
+  for (const scenario of workflows.scenarios) {
+    const identity = { id: scenario.id ?? null, name: safeText(scenario.name || 'unnamed scenario') };
+    if (scenario.storageStateEnv && !env[scenario.storageStateEnv]) {
+      results.push({ ...identity, status: 'not-run', message: 'Required synthetic role storage state missing; no fallback account used.', assertionsPassed: 0, stepsExecuted: 0 });
+      continue;
+    }
+    const options = { viewport: scenario.viewport || { width: 1366, height: 768 }, serviceWorkers: 'block' };
+    if (scenario.storageStateEnv) options.storageState = env[scenario.storageStateEnv];
     else if (env.QA_STORAGE_STATE) options.storageState = env.QA_STORAGE_STATE;
     const ctx = await browser.newContext(options);
     const page = await ctx.newPage();
@@ -30,8 +44,9 @@ export async function runWorkflows(browser, config, workflows, env = process.env
     });
     const vars = {};
     let status = 'pass'; let message = `${(scenario.steps || []).length} steps passed`;
+    let stepsExecuted = 0, assertionsPassed = 0;
     try {
-      if (!Array.isArray(scenario.steps) || !scenario.steps.length) throw new Error('No workflow steps.');
+      if (!Array.isArray(scenario.steps) || !scenario.steps.length || scenario.steps.length > 100) throw new Error('Provide 1..100 explicit workflow steps.');
       for (const [index, step] of scenario.steps.entries()) {
         assertStepAllowed(step, config, env);
         const prefix = `Step ${index + 1} (${step.action}): `;
@@ -41,6 +56,24 @@ export async function runWorkflows(browser, config, workflows, env = process.env
               const target = step.fromVar ? vars[step.fromVar] : step.path;
               if (!target || !isSafeNavigation(target, config.baseUrl, config)) throw new Error('Unapproved navigation target');
               await page.goto(canonicalRoute(target, config.baseUrl), { waitUntil: 'domcontentloaded' });
+              break;
+            }
+            case 'reload': {
+              if (!isSafeNavigation(page.url(), config.baseUrl, config)) throw new Error('Unapproved reload target');
+              await page.reload({ waitUntil: 'domcontentloaded' });
+              if (!isSafeNavigation(page.url(), config.baseUrl, config)) throw new Error('Reload redirected outside approved paths');
+              break;
+            }
+            case 'expectValue': {
+              if (typeof step.value !== 'string') throw new Error('expectValue requires a string (including zero or empty string)');
+              const locator = selectTarget(page, step);
+              const deadline = Date.now() + 5000;
+              let matched = false;
+              do {
+                if (await locator.inputValue({ timeout: 1000 }) === step.value) { matched = true; break; }
+                await new Promise(resolve => setTimeout(resolve, 100));
+              } while (Date.now() < deadline);
+              if (!matched) throw new Error('Input value mismatch');
               break;
             }
             case 'click': await selectTarget(page, step).click(); break;
@@ -60,7 +93,7 @@ export async function runWorkflows(browser, config, workflows, env = process.env
             }
             case 'expectUrl': {
               const u = new URL(page.url());
-              if (u.origin !== originFrom(config.baseUrl) || !u.pathname.includes(step.path)) throw new Error('Unexpected URL');
+              if (u.origin !== originFrom(config.baseUrl) || typeof step.path !== 'string' || (step.exact === true ? u.pathname !== step.path : !u.pathname.includes(step.path))) throw new Error('Unexpected URL');
               break;
             }
             case 'capturePath': {
@@ -71,6 +104,8 @@ export async function runWorkflows(browser, config, workflows, env = process.env
             }
             default: throw new Error(`Unknown workflow action ${safeText(step.action)}`);
           }
+          stepsExecuted++;
+          if (step.action.startsWith('expect')) assertionsPassed++;
         } catch (e) { throw new Error(prefix + safeText(e?.message || e)); }
       }
     } catch (error) { status = 'fail'; message = safeText(error?.message || error, 210); }
@@ -82,7 +117,7 @@ export async function runWorkflows(browser, config, workflows, env = process.env
       }
       await ctx.close();
     }
-    results.push({ name: safeText(scenario.name || 'unnamed scenario'), status, message });
+    results.push({ ...identity, status, message, stepsExecuted, assertionsPassed });
   }
   return results;
 }

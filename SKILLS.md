@@ -1,7 +1,15 @@
-# DevFlowForge Skill Catalog — 108 skills
+# DevFlowForge Skill Catalog — 111 skills
 
 Each row links to a self-contained instruction file. Activate the smallest number required for the actual task. See [skill routing](references/skill-routing.md).
 
+
+## Engineering assurance (3 new skills)
+
+| Skill | Use when |
+|---|---|
+| [`repository-dependency-intelligence`](skills/repository-dependency-intelligence/SKILL.md) | Trace source dependencies and impacted consumers |
+| [`schema-api-contract-auditor`](skills/schema-api-contract-auditor/SKILL.md) | Compare schema, migrations and API contracts |
+| [`business-rule-verification`](skills/business-rule-verification/SKILL.md) | Verify financial rules and cross-output data |
 
 ## SecurityForge: defensive cybersecurity (21 new skills)
 
