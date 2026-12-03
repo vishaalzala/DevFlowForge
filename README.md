@@ -10,9 +10,9 @@
 
 </div>
 
-**DevFlowForge** is an open-source collection of **108 independently written, reusable engineering and design skills** for compatible AI coding assistants, created and maintained by **Vishaal Zala**. It works across projects, programming languages and platforms: product discovery, UX/UI design, architecture, implementation, testing, security, performance and delivery.
+**DevFlowForge** is an open-source collection of **111 independently written, reusable engineering and design skills** for compatible AI coding assistants, created and maintained by **Vishaal Zala**. It works across projects, programming languages and platforms: product discovery, UX/UI design, architecture, implementation, testing, security, performance and delivery.
 
-**Version 0.12.0 · 108 skills · MIT License**
+**Version 0.13.0 · 111 skills · MIT License**
 
 > DevFlowForge is a package of instruction files, not a model, coding agent, Figma integration, browser, deployment service or permission grant. The AI assistant must have the relevant tools and authorisation to implement changes. Skills guide work; they do not guarantee correctness or compliance.
 
@@ -68,6 +68,12 @@ Version 0.12.0 adds 21 specialized defensive cybersecurity skills on top of the 
 SecurityForge covers OAuth/JWT, cryptography, fail-safe error handling, logging, secrets, secure code, source and CI supply chain, cloud boundaries, web inputs, APIs/webhooks, multi-agent/MCP trust, ASVS mappings and New Zealand privacy. The optional [offline triage helper](tools/securityforge/README.md) processes **supplied JSON**; it does not connect to Aikido or scan live systems.
 
 For a project security review, activate `security-audit-orchestrator` and only the relevant specialist skills. All scanning, repository changes, database permissions, credentials and deployments require appropriate scope and verification. A successful static check is not a security certification.
+
+## Engineering Assurance (v0.13.0)
+
+Three new skills and an optional [engineering assurance toolkit](tools/engineering-assurance/README.md) add bounded source dependency discovery, explicit schema/API contract comparison and business-rule evidence checking. The existing website QA runner gains declared route/workflow coverage, exact input checks and save/reload fixture testing. All 108 prior skills are retained.
+
+The parser discovers source references, not every runtime connection. Schema and business tools compare supplied evidence; they do not query live systems or execute payments. Browser tests require authorized local/staging fixtures and explicit interactions. See the [approved phased implementation plan](references/engineering-assurance-roadmap.md) for further adapter and project-pilot gates.
 
 ## Testing-first development workflow
 

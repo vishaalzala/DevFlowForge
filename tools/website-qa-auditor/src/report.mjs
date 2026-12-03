@@ -43,6 +43,12 @@ export function markdownReport(report) {
   lines.push('', '## Workflow outcomes', '');
   if (!(report.workflows ?? []).length) lines.push('- Not run: no explicit workflow test file was supplied.');
   for (const s of report.workflows ?? []) lines.push(`- **${safeText(s.status)}** — ${safeText(s.name, 130)}: ${safeText(s.message ?? '', 240)}`);
+  if (report.coverage) {
+    lines.push('', '## Declared inventory coverage', '', `Coverage status: ${safeText(report.coverage.status)}`);
+    for (const p of report.coverage.pages) lines.push(`- ${safeText(p.path,130)} (${safeText(p.viewport)}): ${safeText(p.status)}`);
+    for (const w of report.coverage.workflows) lines.push(`- ${safeText(w.id)}: ${safeText(w.status)}`);
+    lines.push('Inspected pages are not functional test passes; coverage applies only to the supplied inventory.');
+  }
   lines.push('', '## Limitations', '', '- This is a bounded automated audit, not proof that every workflow works.', '- Navigation exploration does not click buttons or submit forms.', '- Human review and deterministic business-flow assertions remain necessary.', '- Accessibility automation does not replace manual assistive-technology testing.', '- Never publish reports or screenshots containing private application data.');
   return lines.join('\n') + '\n';
 }

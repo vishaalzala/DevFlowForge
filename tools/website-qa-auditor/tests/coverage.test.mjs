@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { workflowCoverage } from '../src/coverage.mjs';
+import { runWorkflows } from '../src/workflows.mjs';
+const config={baseUrl:'http://localhost:3000',environment:'local',allowedPathPrefixes:['/']};
+const plan={pages:[{path:'/a',viewport:'desktop'}],workflows:[{id:'save-reopen'}]};
+const passing={pages:[{path:'/a',viewport:'desktop',findings:[]}],workflows:[{id:'save-reopen',status:'pass',assertionsPassed:2}]};
+test('coverage distinguishes inspected from tested and only declared inventory',()=>{const r=workflowCoverage(plan,passing,config);assert.equal(r.status,'pass');assert.equal(r.pages[0].status,'inspected');assert.equal(r.workflows[0].status,'pass');});
+test('missing pages and workflow assertions block coverage pass',()=>{assert.equal(workflowCoverage(plan,{pages:[],workflows:passing.workflows},config).status,'not_verified');assert.equal(workflowCoverage(plan,{...passing,workflows:[{id:'save-reopen',status:'pass',assertionsPassed:0}]},config).status,'not_verified');});
+test('navigation failure and workflow failure are reported',()=>{assert.equal(workflowCoverage(plan,{...passing,pages:[{path:'/a',viewport:'desktop',findings:[{type:'readiness-timeout',severity:'medium'}]}]},config).status,'fail');assert.equal(workflowCoverage(plan,{...passing,workflows:[{id:'save-reopen',status:'fail'}]},config).status,'fail');});
+test('rejects duplicate IDs and out-of-scope routes',()=>{assert.throws(()=>workflowCoverage({...plan,workflows:[...plan.workflows,...plan.workflows]},passing,config),/duplicate/);assert.throws(()=>workflowCoverage({...plan,pages:[{path:'/api/private',viewport:'desktop'}]},passing,config),/unapproved/);});
+test('missing explicitly named role never falls back to another identity',async()=>{const env={QA_ALLOW_MUTATIONS:'1',QA_APPROVED_ORIGIN:config.baseUrl,QA_STORAGE_STATE:'fallback'};const r=await runWorkflows(null,config,{scenarios:[{id:'role-specific',storageStateEnv:'MISSING_ROLE',steps:[{action:'expectValue',value:'0'}]}]},env);assert.equal(r[0].status,'not-run');assert.equal(r[0].assertionsPassed,0);});
+test('rejects duplicate scenario IDs before browser use',async()=>{const env={QA_ALLOW_MUTATIONS:'1',QA_APPROVED_ORIGIN:config.baseUrl};await assert.rejects(()=>runWorkflows(null,config,{scenarios:[{id:'same'},{id:'same'}]},env),/unique/);});

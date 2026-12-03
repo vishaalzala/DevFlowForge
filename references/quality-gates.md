@@ -31,3 +31,9 @@ For changes, report each gate as **Pass**, **Fail**, **Not run**, or **Not appli
 - Agent skills: held-out positive/negative/ambiguous fixtures, with/without baseline, external evidence links and independent grading; a synthetic example is not validation.
 - MCP: version, transport, audience, issuer, scope and error handling verified on approved synthetic/mocked endpoints; no secret leakage, unauthorized tool use or silent approval bypass.
 - Jobs: controlled retry/crash/duplicate fixtures, SLO and alert ownership, no sensitive payload in traces, observability provider costs disclosed.
+
+## Engineering assurance gates (v0.13.0)
+- For connected JS/TS work, consider `repository-dependency-intelligence` before edits; source import references provide leads, not runtime proof. Record skipped and unresolved paths and trace real non-import consumers.
+- For persisted/schema/API changes, use `schema-api-contract-auditor` with authorized same-context snapshots and migration evidence. Partial evidence cannot establish compatibility.
+- For financial/status/output changes, use `business-rule-verification` with `workflow-data-lifecycle-debugging`; require actual saved/reopened and applicable output evidence, explicit rules and exact integer money comparisons where applicable.
+- Website coverage: verify declared route/viewport and scenario IDs, completed assertions and synthetic role identity. Missing scenarios/role state are Not run. Local fixtures do not prove real database or PDF/email behavior.

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Business Rule Verification"
+  short_description: "Verify financial rules and cross-output data"

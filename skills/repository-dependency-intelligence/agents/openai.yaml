@@ -1,0 +1,3 @@
+interface:
+  display_name: "Repository Dependency Intelligence"
+  short_description: "Trace source dependencies and impacted consumers"

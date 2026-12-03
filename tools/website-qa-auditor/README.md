@@ -50,3 +50,11 @@ Supported steps: `navigate`, `click`, `fill`, `select`, `expectVisible`, `expect
 Generated `.qa-results/report.json` and `.qa-results/report.md` contain visited paths, controls, form summaries, link inventories, failed requests, browser errors, accessibility results and workflow outcomes. Screenshots on findings/failures require `QA_SCREENSHOTS=1` and remain local. High-severity findings or failing workflows make the CLI exit non-zero. Use `npm test` for Node policy tests.
 
 This checks **only the pages visited and assertions executed**. It does not automatically prove that every field, payment, invoice, linked record or user role works. Real browser setup and target-site testing remain necessary. AI-assisted exploratory control via Playwright MCP or Stagehand requires separately configured tools and authorisation. Never enable arbitrary production clicking or automatically merge proposed code fixes.
+
+## Declared coverage and persistence scenarios
+
+Optional config `coverage` contains `pages: [{path, viewport}]` and `workflows: [{id}]` for the explicitly expected route/viewport and scenario inventory. Give each workflow a unique lowercase `id`. Missing or unrun workflows and missing pages report Not verified; no assertions means no workflow coverage pass. A successful crawl is reported as **inspected**, not functionally tested. Coverage does not discover every dynamic route or prove a role was authenticated.
+
+New staging/local-only actions: `reload` (approved bare path only), `expectValue` (exact string; "0" and "" are distinct), and optional `exact: true` on `expectUrl`. Named role storage state must be supplied when specified; no fallback identity. Use synthetic fixtures and assert actual role identity before relying on role-specific tests. Reports include completed steps and assertion counts, without recording input values. Coverage exit status: 1 for failures, 2 for missing declared evidence, 0 when declared coverage and existing checks pass. It is not proof of all functionality.
+
+Run `node tools/website-qa-auditor/tests/workflow-persistence-smoke.mjs` from the plugin root after installing browser dependencies. The fixture uses local storage only, not a real database.
