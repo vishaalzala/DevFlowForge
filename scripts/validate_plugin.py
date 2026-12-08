@@ -111,6 +111,13 @@ assert 'workflow-data-lifecycle-debugging' in (p/'references/skill-routing.md').
 for rel in ('package.json','src/core.mjs','src/cli.mjs','tests/check.test.mjs','examples/check-only.json','README.md'):
     assert (p/'tools/workflow-lifecycle-checker'/rel).is_file(), rel
 
+# Lightweight built-in optimiser: no new specialist SKILL.md and no extra runtime dependency.
+optimizer = (p/'references/usage-optimisation.md')
+assert optimizer.is_file(), 'Missing usage optimisation policy'
+assert 'separate mandatory skill' in optimizer.read_text(encoding='utf-8').lower()
+assert 'usage-optimisation.md' in (p/'skills/cto-orchestration/SKILL.md').read_text(encoding='utf-8')
+assert 'usage-optimisation.md' in (p/'references/skill-routing.md').read_text(encoding='utf-8')
+
 # Engineering assurance (v0.13.0): preserve prior skills and validate complete catalog.
 new_assurance_skills = ["repository-dependency-intelligence","schema-api-contract-auditor","business-rule-verification"]
 for slug in new_assurance_skills:
