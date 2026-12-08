@@ -1,5 +1,8 @@
 # DevFlowForge skill routing and composition
 
+## Built-in usage optimisation
+Before selecting specialist skills, apply `references/usage-optimisation.md` as a lightweight, internal decision check. Do not invoke a second optimiser agent or perform extra scans for optimisation alone. Preserve all mandatory safety and verification gates.
+
 ## Activation rules
 - First inspect the user's objective and project context, then activate the smallest set of relevant skills. Never load all skills simply because they are installed.
 - For major requests, start with `cto-orchestration` and `requirements-acceptance-criteria`; for existing projects include `cross-stack-codebase-onboarding`. **Mandatory architecture-connection triage:** for every existing-project coding or root-cause task classify Connected/Isolated with a reason; for Connected work route to `architecture-connection-impact-analysis` before fixes, read `references/architecture-connection-impact-playbook.md`, map verified upstream and downstream dependencies and known consumers, and require a regression matrix before release-ready claims. This does not expand user-authorized change scope or make the plugin an autonomous code analyzer.
