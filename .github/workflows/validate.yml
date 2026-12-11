@@ -57,6 +57,8 @@ jobs:
         run: node tools/website-qa-auditor/tests/workflow-persistence-smoke.mjs
       - name: Package complete DevFlowForge install ZIP
         run: python scripts/package_plugin.py --output dist/DevFlowForge-v0.13.2-New-Plugin.zip --expected-skills 111
+      - name: Verify ChatGPT single-plugin ZIP has no marketplace manifests
+        run: python scripts/test_chatgpt_package.py --archive dist/DevFlowForge-v0.13.2-New-Plugin.zip --expected-skills 111
       - name: Upload complete plugin ZIP
         uses: actions/upload-artifact@v4
         with:

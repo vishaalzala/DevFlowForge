@@ -147,5 +147,8 @@ for rel in ('docs/CROSS_PLATFORM.md', 'scripts/package_claude_plugin.py', 'scrip
     assert (p/rel).is_file(), f'Missing cross-platform distribution file: {rel}'
 assert 'package_claude_plugin.py' in workflow and 'test_claude_package.py' in workflow
 assert 'DevFlowForge-v0.13.2-Claude-Plugin' in workflow
-assert "not p.as_posix().startswith('.claude-plugin/')" in (p/'scripts/package_plugin.py').read_text(encoding='utf-8')
+builder_src = (p/'scripts/package_plugin.py').read_text(encoding='utf-8')
+assert ".claude-plugin/" in builder_src and ".agents/plugins/" in builder_src
+assert (p/'scripts/test_chatgpt_package.py').is_file()
+assert 'test_chatgpt_package.py' in workflow
 print(f'Validated {len(skills)} skills and plugin v{m["version"]}')
