@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.13.2] - 2026-12-11
+- Corrected ChatGPT ZIP packaging to exclude Claude-only plugin and marketplace metadata; the Claude ZIP continues to include its own manifest. Added a cross-platform packaging boundary regression check.
+- Added a native Claude plugin manifest and repository marketplace entry while preserving the existing ChatGPT and Codex plugin metadata.
+- Added a deterministic Claude.ai/Claude Code plugin ZIP builder with all 111 skills, shared references and local tools plus a package-integrity test.
+- Added cross-platform installation documentation, CI distribution artifacts for ChatGPT and Claude, and matching manifest version validation.
+- This is packaging support, not an installation into a user's Claude account or a grant of GitHub/terminal access. No production applications changed.
+
+
 ## [0.13.0] - 2026-12-04
 - Added three engineering-assurance skills (108 to 111) and optional source syntax dependency, normalized schema/API contract and business invariant comparison tools. Preserved all prior skill entrypoints.
 - Extended the existing browser QA runner with declared route/workflow coverage, exact value assertions, safe reload, scenario IDs and explicit missing-role handling.

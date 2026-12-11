@@ -1,0 +1,13 @@
+{
+  "name": "devflowforge-marketplace",
+  "owner": {
+    "name": "Vishaal Zala"
+  },
+  "plugins": [
+    {
+      "name": "devflowforge",
+      "source": "./",
+      "description": "111 independent software engineering, UI/UX, security and QA skills; no hosted runtime required."
+    }
+  ]
+}

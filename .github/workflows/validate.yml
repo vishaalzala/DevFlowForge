@@ -56,11 +56,23 @@ jobs:
       - name: Browser workflow persistence smoke
         run: node tools/website-qa-auditor/tests/workflow-persistence-smoke.mjs
       - name: Package complete DevFlowForge install ZIP
-        run: python scripts/package_plugin.py --output dist/DevFlowForge-v0.13.0-New-Plugin.zip --expected-skills 111
+        run: python scripts/package_plugin.py --output dist/DevFlowForge-v0.13.2-New-Plugin.zip --expected-skills 111
       - name: Upload complete plugin ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: DevFlowForge-v0.13.0-New-Plugin
-          path: dist/DevFlowForge-v0.13.0-New-Plugin.zip
+          name: DevFlowForge-v0.13.2-New-Plugin
+          path: dist/DevFlowForge-v0.13.2-New-Plugin.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build Claude.ai and Claude Code plugin ZIP
+        run: python scripts/package_claude_plugin.py --output dist/DevFlowForge-v0.13.2-Claude.zip --expected-skills 111
+      - name: Validate Claude plugin contents and reproducible packaging
+        run: python scripts/test_claude_package.py --archive dist/DevFlowForge-v0.13.2-Claude.zip --expected-skills 111
+      - name: Upload Claude plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: DevFlowForge-v0.13.2-Claude-Plugin
+          path: dist/DevFlowForge-v0.13.2-Claude.zip
           if-no-files-found: error
           retention-days: 30
