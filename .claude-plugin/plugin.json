@@ -1,0 +1,11 @@
+{
+  "name": "devflowforge",
+  "version": "0.13.1",
+  "description": "111 portable development, design, testing, architecture, quality and defensive security skills by Vishaal Zala.",
+  "author": {
+    "name": "Vishaal Zala"
+  },
+  "homepage": "https://github.com/vishaalzala/DevFlowForge",
+  "repository": "https://github.com/vishaalzala/DevFlowForge",
+  "license": "MIT"
+}

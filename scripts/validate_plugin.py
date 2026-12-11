@@ -135,4 +135,16 @@ assert legacy['interface']['defaultPrompt'] == m['extensions']['com.openai']['in
 workflow = (p/'.github/workflows/validate.yml').read_text(encoding='utf-8')
 for gate in ('npm --prefix tools/workflow-lifecycle-checker test', 'npm --prefix tools/engineering-assurance test', 'tools/securityforge/tests', 'workflow-persistence-smoke.mjs'):
     assert gate in workflow and workflow.index(gate) < workflow.index('python scripts/package_plugin.py'), gate
+# Claude.ai / Claude Code compatibility must match both existing plugin manifests.
+claude = json.loads((p/'.claude-plugin/plugin.json').read_text(encoding='utf-8'))
+claude_market = json.loads((p/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'))
+assert claude['name'] == m['name'] and claude['version'] == m['version']
+assert claude['author']['name'] == m['author']['name']
+assert len(claude_market['plugins']) == 1
+assert claude_market['plugins'][0]['name'] == m['name']
+assert claude_market['plugins'][0]['source'] == './'
+for rel in ('docs/CROSS_PLATFORM.md', 'scripts/package_claude_plugin.py', 'scripts/test_claude_package.py'):
+    assert (p/rel).is_file(), f'Missing cross-platform distribution file: {rel}'
+assert 'package_claude_plugin.py' in workflow and 'test_claude_package.py' in workflow
+assert 'DevFlowForge-v0.13.1-Claude-Plugin' in workflow
 print(f'Validated {len(skills)} skills and plugin v{m["version"]}')
