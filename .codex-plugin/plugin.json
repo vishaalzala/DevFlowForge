@@ -13,7 +13,7 @@
     ]
   },
   "name": "devflowforge",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "description": "111 engineering and design skills with SecurityForge, source dependency discovery, schema/API contracts, business invariants and workflow assurance.",
   "author": {
     "name": "Vishaal Zala"

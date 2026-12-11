@@ -146,5 +146,6 @@ assert claude_market['plugins'][0]['source'] == './'
 for rel in ('docs/CROSS_PLATFORM.md', 'scripts/package_claude_plugin.py', 'scripts/test_claude_package.py'):
     assert (p/rel).is_file(), f'Missing cross-platform distribution file: {rel}'
 assert 'package_claude_plugin.py' in workflow and 'test_claude_package.py' in workflow
-assert 'DevFlowForge-v0.13.1-Claude-Plugin' in workflow
+assert 'DevFlowForge-v0.13.2-Claude-Plugin' in workflow
+assert "not p.as_posix().startswith('.claude-plugin/')" in (p/'scripts/package_plugin.py').read_text(encoding='utf-8')
 print(f'Validated {len(skills)} skills and plugin v{m["version"]}')

@@ -12,7 +12,7 @@
 
 **DevFlowForge** is an open-source collection of **111 independently written, reusable engineering and design skills** for compatible AI coding assistants, created and maintained by **Vishaal Zala**. It works across projects, programming languages and platforms: product discovery, UX/UI design, architecture, implementation, testing, security, performance and delivery.
 
-**Version 0.13.1 · 111 skills · MIT License**
+**Version 0.13.2 · 111 skills · MIT License**
 
 > DevFlowForge is a package of instruction files, not a model, coding agent, Figma integration, browser, deployment service or permission grant. The AI assistant must have the relevant tools and authorisation to implement changes. Skills guide work; they do not guarantee correctness or compliance.
 
@@ -152,11 +152,11 @@ DevFlowForge supports **ChatGPT**, **Claude.ai web**, **Claude Code**, and compa
 
 ### ChatGPT web
 
-Use the existing DevFlowForge plugin when available, or upload the version-matched `DevFlowForge-v0.13.1-New-Plugin.zip` archive from a successful [GitHub Actions run](https://github.com/vishaalzala/DevFlowForge/actions/workflows/validate.yml) if you have plugin-upload permission. Invoke it with `@DevFlowForge`. A GitHub release does **not** automatically update your installed ChatGPT plugin.
+Use the existing DevFlowForge plugin when available, or upload the version-matched `DevFlowForge-v0.13.2-New-Plugin.zip` archive from a successful [GitHub Actions run](https://github.com/vishaalzala/DevFlowForge/actions/workflows/validate.yml) if you have plugin-upload permission. Invoke it with `@DevFlowForge`. A GitHub release does **not** automatically update your installed ChatGPT plugin.
 
 ### Claude.ai web
 
-Use **Customize > Plugins > Add marketplace** and enter `vishaalzala/DevFlowForge`; then install **devflowforge** if your account supports marketplace plugins. Alternatively, download the `DevFlowForge-v0.13.1-Claude-Plugin` GitHub Actions artifact, extract the outer wrapper, and **upload its Claude plugin ZIP** in Claude's Plugins page. This is a separate installation from ChatGPT.
+Use **Customize > Plugins > Add marketplace** and enter `vishaalzala/DevFlowForge`; then install **devflowforge** if your account supports marketplace plugins. Alternatively, download the `DevFlowForge-v0.13.2-Claude-Plugin` GitHub Actions artifact, extract the outer wrapper, and **upload its Claude plugin ZIP** in Claude's Plugins page. This is a separate installation from ChatGPT.
 
 ### Claude Code
 
