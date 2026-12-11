@@ -17,11 +17,11 @@ def main():
     root = args.root.resolve()
     raw = subprocess.run(['git', '-C', str(root), 'ls-files', '-z'], check=True, capture_output=True).stdout
     files = sorted(Path(os.fsdecode(p)) for p in raw.split(b'\0') if p)
-    # The Claude marketplace and native Claude plugin live only in the Claude ZIP.
-    # ChatGPT's Plugin Creator rejects a package containing a second marketplace.
-    files = [p for p in files if not p.as_posix().startswith('.claude-plugin/')]
+    # Marketplaces remain in GitHub for Codex and Claude. They are not part of
+    # the ChatGPT upload ZIP, which must contain exactly one plugin.
+    files = [p for p in files if not (p.as_posix().startswith('.claude-plugin/') or p.as_posix().startswith('.agents/plugins/'))]
     available = {p.as_posix() for p in files}
-    required = {'plugin.json', '.codex-plugin/plugin.json', '.agents/plugins/marketplace.json'}
+    required = {'plugin.json', '.codex-plugin/plugin.json'}
     if not required.issubset(available):
         raise SystemExit(f'Missing required manifest files: {sorted(required - available)}')
     root_manifest = json.loads((root / 'plugin.json').read_text())
@@ -39,7 +39,7 @@ def main():
             raise SystemExit(f'Unsafe tracked entry: {p}')
         if any(part in {'.git', 'node_modules', '__pycache__', '.next', '.env'} for part in p.parts):
             raise SystemExit(f'Unsafe tracked path: {p}')
-    assert all(not p.as_posix().startswith('.claude-plugin/') for p in files)
+    assert all(not p.as_posix().startswith(('.claude-plugin/', '.agents/plugins/')) for p in files)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for p in files:
